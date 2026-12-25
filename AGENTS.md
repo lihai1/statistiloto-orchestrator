@@ -54,8 +54,6 @@ make wait           # wait for all healthy
 make logs-SERVICE   # tail one service (e.g. make logs-server)
 make test           # all unit/integration tests
 make test-go test-java test-ui test-agent
-make test-e2e       # Playwright (stack must be running)
-make test-e2e-login # Playwright login sanity only
 make screenshots    # regenerate ui-fable screenshot tour (docs/screenshots/)
 make proto          # regenerate Go + Java + Python stubs from proto/
 make proto-go proto-java proto-python
@@ -135,4 +133,3 @@ Test users (change passwords in production):
 ## Verification (full-stack feature)
 
 Angular → Java REST → Java service → Go gRPC → DB → response → Angular UI.
-Use `make test-e2e` (Playwright) for the final user-visible flow.

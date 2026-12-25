@@ -277,10 +277,6 @@ make test-java     # docker compose exec server ./gradlew test
 make test-ui       # docker compose exec ui npm test -- --watch=false
 make test-agent    # docker compose exec agent make test
 
-# Playwright E2E (stack must be running)
-make test-e2e      # cd ui && npx playwright test
-make test-e2e-login
-
 # Regenerate the ui-fable screenshot tour into docs/screenshots/
 # (stack must be running WITHOUT the ngrok override — the agent chat
 # needs issuer validation disabled so the Go service accepts the BFF's JWT)

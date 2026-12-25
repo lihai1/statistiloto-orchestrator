@@ -10,7 +10,6 @@
 #   make up              — build + start dev stack
 #   make up-prod         — build + start prod stack
 #   make test            — run all unit/integration tests
-#   make test-e2e        — run Playwright E2E (requires stack running)
 
 # Use bash for recipe shells (Makefile uses [[ ... ]] bash-isms)
 SHELL := /bin/bash
@@ -43,7 +42,7 @@ APP_SERVICES     := lottery server agent ui
         up up-dev up-prod up-ngrok down down-dev down-prod restart restart-% \
         ps logs logs-% logs-follow \
         health wait \
-        test test-go test-java test-ui test-agent test-e2e test-e2e-login screenshots \
+        test test-go test-java test-ui test-agent screenshots \
         proto proto-go proto-java proto-python \
         lint lint-go lint-java lint-ui \
         shell-% \
@@ -247,16 +246,6 @@ test-agent:
 	@echo "[test] Python agent..."
 	$(DC) exec agent make test
 
-# Playwright E2E — requires the stack to be running
-test-e2e:
-	@echo "[test] Playwright E2E (stack must be running)..."
-	cd ui && npx playwright test
-
-# Playwright E2E — only the login sanity test
-test-e2e-login:
-	@echo "[test] Playwright login sanity..."
-	cd ui && npx playwright test --grep "login|Login|התחבר"
-
 # Regenerate the ui-fable screenshot tour into docs/screenshots/.
 # Requires the stack to be running (make up && make wait) WITHOUT the
 # ngrok override — the agent chat needs issuer validation disabled so
@@ -431,8 +420,6 @@ help:
 	@echo "  test-java          — Java BFF tests"
 	@echo "  test-ui            — Angular unit tests"
 	@echo "  test-agent         — Python agent tests"
-	@echo "  test-e2e           — Playwright E2E (stack must be running)"
-	@echo "  test-e2e-login     — Playwright login sanity only"
 	@echo "  screenshots        — regenerate ui-fable screenshot tour (docs/screenshots/)"
 	@echo ""
 	@echo "PROTO:"
