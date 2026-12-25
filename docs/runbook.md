@@ -119,8 +119,7 @@ docker compose exec redis redis-cli INFO memory | grep used_memory_human
 ## Running Tests
 
 The Makefile wraps each service's test command (`make test-go`, `make test-java`,
-`make test-ui`, `make test-agent`, `make test` for all, `make test-e2e` for
-Playwright).
+`make test-ui`, `make test-agent`, `make test` for all).
 
 ### Go service
 
@@ -144,12 +143,6 @@ make test-ui   # or: docker compose exec ui npm test -- --watch=false
 
 ```bash
 make test-agent   # or: docker compose exec agent make test
-```
-
-### Playwright E2E
-
-```bash
-make test-e2e   # or: cd ui && npx playwright test
 ```
 
 ## Scaling
