@@ -222,7 +222,7 @@ Startup ordering enforced by Compose `depends_on` with `condition: service_healt
 1. **db** — PostgreSQL starts first, runs init scripts (schemas + grants)
 2. **redis** — Redis starts early (no deps); both agent and server gate on it
 3. **auth** — Keycloak waits for db healthy, imports realm
-4. **lottery** — Go service waits for db healthy, runs Liquibase, starts scraper schedule
+4. **lottery** — Go service waits for db healthy, runs Liquibase, runs the scraper once in the background and starts its schedule
 5. **agent** — Python agent waits for db, auth, lottery, and redis healthy
 6. **ollama** — Independent; no `depends_on`. The agent calls it at runtime
    (LLM inference), so it must be up before the first chat request, but Compose
@@ -244,6 +244,7 @@ sequenceDiagram
     participant WEB as Israeli Lottery Site<br/>(pais.co.il)
     participant DB as PostgreSQL (lottery schema)
 
+    Note over G: Also runs once in the background at every startup
     CRON->>G: Trigger scraper (default: 0 3 * * *)
     G->>WEB: HTTP GET — fetch latest draws
     WEB-->>G: HTML / JSON draw data

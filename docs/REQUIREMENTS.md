@@ -32,6 +32,11 @@ Derived from [PLAN.md](PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md),
   summary (total draws, spend, winnings, net, per-tier totals, draws priced with
   real scraped prizes).
 
+- **FR-4b** Latest draw — number, date, winning numbers and strong number of the
+  newest draw. Exposed as `GET /api/generate/latest-draw` → gRPC `GetLatestDraw`
+  and as the agent tool `get_latest_draw` (all tiers). The UI uses it for the
+  default backtest range: the month that ends at that draw.
+
 ### User Data
 
 - **FR-5** Save and manage generated/favorite number sets per user account
@@ -109,7 +114,9 @@ Derived from [PLAN.md](PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md),
 ### Data Freshness
 
 - **FR-12** Scheduled scraper refreshes `lottery_results` from the Israeli
-  lottery site (pais.co.il) on a cron schedule (default: daily 03:00). The
+  lottery site (pais.co.il) once in the background at every startup, in
+  production too, and then on a schedule (default: daily). Only missing draws
+  are added. The
   prize scraper also populates the `prize_amounts` JSONB column (per-tier ILS
   prizes per draw) used by Simulate for real per-draw prize data.
 
@@ -260,6 +267,7 @@ Derived from [PLAN.md](PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md),
   custom `account-admin-only` browser flow).
 
 - Roles: USER, PAID, ADMIN.
+- Passwords: at least 8 characters (realm `passwordPolicy`).
 - Groups: `/users`, `/admins`, `/paid`, `/unverified`.
   `defaultGroups: ["/users", "/unverified"]` — new registrations (password and
   social) start in both; remove from `/unverified` after email verification or
