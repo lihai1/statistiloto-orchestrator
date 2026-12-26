@@ -58,9 +58,9 @@ design system on top via CSS overrides.
 
 ```
 themes/statistiloto/login/
-├── theme.properties          # parent=keycloak.v2, styles=css/statistiloto.css
+├── theme.properties          # parent=keycloak.v2, styles=css/statistiloto-v11.css
 └── resources/
-    ├── css/statistiloto.css  # design tokens, RTL, fonts, button/input/card styles
+    ├── css/statistiloto-v11.css  # design tokens, RTL, fonts, button/input/card styles
     └── img/logo.svg          # brand logo (injected via CSS ::before on header)
 ```
 
@@ -80,7 +80,7 @@ themes/statistiloto/login/
 
 ### Modifying the theme
 
-Edit `themes/statistiloto/login/resources/css/statistiloto.css` and restart
+Edit `themes/statistiloto/login/resources/css/statistiloto-v11.css` and restart
 the `auth` container (`make restart-auth`). No rebuild needed — the themes
 directory is mounted as a volume, not baked into the image.
 
