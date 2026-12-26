@@ -349,6 +349,30 @@ input[type="username"]:focus {
   box-shadow: 0 0 0 3px var(--coach-primary-soft) !important;
 }
 
+/* Keycloak wraps each input in a span with the same class. The input draws the
+   box, so the wrapper has none, and an error message sits below the field. */
+span.pf-v5-c-form-control {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+span.pf-v5-c-form-control::before,
+span.pf-v5-c-form-control::after {
+  content: none;
+}
+
+/* Show-password button: same box as the field next to it. */
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  height: 100%;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after {
+  content: none;
+}
+
 /* Form labels */
 .pf-v5-c-form__label,
 .pf-c-form__label,
