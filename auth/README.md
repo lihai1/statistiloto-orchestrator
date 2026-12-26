@@ -72,6 +72,7 @@ design system on top via CSS overrides.
 ```
 themes/statistiloto/login/
 ├── theme.properties          # parent=keycloak.v2, styles=css/statistiloto-v11.css
+├── user-profile-commons.ftl  # sign-up fields; copy of the 25.0.6 template with two fixes
 └── resources/
     ├── css/statistiloto-v11.css  # design tokens, RTL, fonts, button/input/card styles
     └── img/logo.svg          # brand logo (injected via CSS ::before on header)
@@ -89,7 +90,10 @@ themes/statistiloto/login/
 - **RTL**: `direction: rtl` on body (Hebrew-first).
 - **Social buttons**: full-width outline buttons with brand-colored icons.
 - **Coverage**: login, registration, forgot-password, and all auth pages
-  inherit the CSS via `theme.properties` — no per-page template overrides.
+  inherit the CSS via `theme.properties`. The only template override is
+  `user-profile-commons.ftl`: Keycloak 25.0.6 empties the sign-up fields after an
+  error, and a name with an apostrophe breaks the form. Compare it with the
+  original, or delete it, when Keycloak is upgraded.
 
 ### Modifying the theme
 
