@@ -258,8 +258,6 @@ services:
     container_name: statistiloto-redis
     restart: unless-stopped
     command: redis-server --maxmemory 256mb --maxmemory-policy volatile-lru --appendonly no
-    ports:
-      - "6379"
     networks:
       - statistiloto-net
     healthcheck:
