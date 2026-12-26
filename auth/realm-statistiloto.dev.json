@@ -224,7 +224,7 @@
         "post.logout.redirect.uris": "+"
       },
       "authenticationFlowBindingOverrides": {
-        "browser": "account-admin-only"
+        "browser": "5f0c6a52-3f0e-4f43-9d5b-2a7c1f6e8b10"
       },
       "defaultClientScopes": [
         "openid",
@@ -237,6 +237,7 @@
   ],
   "authenticationFlows": [
     {
+      "id": "5f0c6a52-3f0e-4f43-9d5b-2a7c1f6e8b10",
       "alias": "account-admin-only",
       "description": "Browser flow for the account console — requires ADMIN realm role.",
       "providerId": "basic-flow",

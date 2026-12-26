@@ -216,6 +216,7 @@ Response:
 | Endpoint                      | Method   | Auth   | Description                            |
 |-------------------------------|----------|--------|----------------------------------------|
 | `/api/user/numbers`           | GET      | Yes    | List the user's saved number sets.     |
+| `/api/user/numbers/categories` | GET     | Yes    | List the allowed categories, with labels. |
 | `/api/user/numbers`           | POST     | Yes    | Save a new set of numbers.             |
 | `/api/user/numbers/{id}`      | DELETE   | Yes    | Delete a saved set.                    |
 

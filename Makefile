@@ -210,11 +210,11 @@ wait:
 	@echo "[health] Waiting for services to become healthy..."
 	@timeout=300; \
 	while [ "$$timeout" -gt 0 ]; do \
-	  unhealthy=$$($(DC) ps --format json 2>/dev/null | grep -c '"Health":"starting"' || true); \
-	  total=$$($(DC) ps --format json 2>/dev/null | wc -l); \
-	  healthy=$$($(DC) ps --format json 2>/dev/null | grep -c '"Health":"healthy"' || true); \
+	  unhealthy=$$($(DC) ps -a --format json 2>/dev/null | grep -c '"Health":"starting"' || true); \
+	  total=$$($(DC) ps -a --format json 2>/dev/null | wc -l); \
+	  healthy=$$($(DC) ps -a --format json 2>/dev/null | grep -c '"Health":"healthy"' || true); \
 	  echo "  healthy=$$healthy/$$total (starting=$$unhealthy)"; \
-	  if [ "$$unhealthy" -eq 0 ] && [ "$$healthy" -ge "$$total" ]; then break; fi; \
+	  if [ "$$total" -gt 0 ] && [ "$$unhealthy" -eq 0 ] && [ "$$healthy" -ge "$$total" ]; then break; fi; \
 	  sleep 10; timeout=$$((timeout - 10)); \
 	done; \
 	if [ "$$timeout" -le 0 ]; then echo "[health] TIMEOUT — some services not healthy"; $(DC) ps; exit 1; \

@@ -14,7 +14,7 @@ GRANT ALL ON SCHEMA lottery TO statistiloto;
 -- Lottery results table — owned by the Go service.
 -- Schema matches the Go repository/models.LotteryResult contract:
 --   id, draw_number, draw_date, numbers, strong, lottery_type,
---   created_at, updated_at. The repository's ON CONFLICT (draw_number)
+--   prize_amounts, created_at, updated_at. The repository's ON CONFLICT (draw_number)
 --   upsert depends on the unique constraint below.
 CREATE TABLE IF NOT EXISTS lottery.lottery_results (
     id           SERIAL PRIMARY KEY,
@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS lottery.lottery_results (
     numbers      INTEGER[] NOT NULL,
     strong       INTEGER NOT NULL DEFAULT 0,
     lottery_type TEXT NOT NULL DEFAULT 'lotto',
+    prize_amounts JSONB,  -- per-tier prizes (ILS), NULL until scraped
     created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -76,7 +77,7 @@ CREATE TABLE IF NOT EXISTS agent.token_usage (
     model             TEXT NOT NULL,
     prompt_tokens     INT  NOT NULL DEFAULT 0,
     completion_tokens INT  NOT NULL DEFAULT 0,
-    cost_usd          NUMERIC(10,4) NOT NULL DEFAULT 0,
+    cost_usd          NUMERIC(16,8),  -- NULL = no known price for the model
     ts                DOUBLE PRECISION NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_token_usage_user_ts ON agent.token_usage (user_sub, ts);

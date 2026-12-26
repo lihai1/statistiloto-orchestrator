@@ -154,7 +154,24 @@ make scale-server N=3      # one service to N
 # or: docker compose up --scale server=2 --scale lottery=2
 ```
 
+## Running without an NVIDIA GPU
+
+The bundled `ollama` container needs the NVIDIA runtime, so on a Mac, for
+example, `make up` fails unless `.env` turns it off with `OLLAMA_REPLICAS=0`.
+The agent then needs another LLM: the section "Claude instead of the bundled
+ollama" in `.env.example` lists the variables. Document search still needs an
+ollama server for embeddings, such as one running on the host.
+
 ## Troubleshooting
+
+### `column "prize_amounts" does not exist`
+
+`db/init.sql` runs only on a fresh volume. Add the column to an older database
+with `make db-shell`:
+
+```sql
+ALTER TABLE lottery.lottery_results ADD COLUMN IF NOT EXISTS prize_amounts JSONB;
+```
 
 ### Keycloak realm not imported
 

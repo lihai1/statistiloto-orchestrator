@@ -151,8 +151,9 @@ Java BFF (`/api/user/*`).
 ### Flow definition
 
 The `account` client binds its `browser` flow to `account-admin-only` via
-`authenticationFlowBindingOverrides`. The flow is defined in the realm's
-`authenticationFlows` array:
+`authenticationFlowBindingOverrides`. The override holds the flow's `id`, not
+its alias: Keycloak refuses to import a realm that binds a flow by alias. The
+flow is defined in the realm's `authenticationFlows` array:
 
 - **`account-admin-only`** (top-level `basic-flow`):
   - `auth-cookie` (ALTERNATIVE) — reuse an existing Keycloak session.
