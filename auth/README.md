@@ -47,6 +47,19 @@ replace `https://statistiloto.example.com` with your real production domain
   - `user@statistiloto.local` / `user-password-change-me` — `USER`
   - `paid@statistiloto.local` / `paid-password-change-me` — `USER` + `PAID`
 
+- **Password policy**: `length(8)` — at least 8 characters, on sign-up and on
+  every password change. Existing passwords keep working. A realm that already
+  exists doesn't read this file again, so set the policy on it once: admin UI →
+  Authentication → Policies → Password policy → Minimum length 8, or (it asks
+  for the admin password):
+
+  ```bash
+  docker compose exec auth /opt/keycloak/bin/kcadm.sh config credentials \
+    --server http://localhost:8080/auth --realm master --user <admin user>
+  docker compose exec auth /opt/keycloak/bin/kcadm.sh update realms/statistiloto \
+    -s 'passwordPolicy=length(8)'
+  ```
+
 ## Custom login theme (`themes/statistiloto/`)
 
 The realm sets `loginTheme: "statistiloto"`, which loads the custom theme

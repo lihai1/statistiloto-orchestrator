@@ -59,6 +59,7 @@ Response: identical to [`GET /api/me`](#get-apime) with the updated window.
 | `/api/generate/statistics`    | POST     | Yes    | Calculate frequent pairs/groups.                 |
 | `/api/generate/analyze`       | POST     | Yes    | Analyze user-selected numbers.                   |
 | `/api/generate/score`         | POST     | Yes    | Pair-heat index for a form (100 = random average). |
+| `/api/generate/latest-draw`   | GET      | Yes    | The newest draw in the archive.                  |
 | `/api/generate/simulate`      | POST     | Yes    | Backtest a ticket against historical draws.      |
 
 ### POST /api/generate/form
@@ -148,6 +149,14 @@ Response:
   "draws": 2512,
   "pairCount": 15
 }
+```
+
+### GET /api/generate/latest-draw
+
+The newest draw in the archive. `404` while the archive is empty.
+
+```json
+{ "drawNumber": 3941, "drawDate": "2026-06-30", "numbers": [3, 8, 14, 21, 29, 35], "strong": 4 }
 ```
 
 ### POST /api/generate/simulate
